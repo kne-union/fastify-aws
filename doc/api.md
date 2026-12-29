@@ -8,6 +8,8 @@
 | `downloadFile`     | 从 S3 下载文件    | `{ filename: string }`                   | `Promise<Readable>`               |
 | `getFileStream`    | 获取文件的流       | `{ filename: string }`                   | `Promise<Readable>`               |
 | `getFileLink`      | 生成文件的预签名 URL | `{ filename: string, expires: number }`  | `Promise<string>`                 |
+| `deleteFile` | 从 S3 删除文件，对象不存在视为成功 | `{ filename: string }` | `Promise<void>` |
+| `deleteFiles` | 从 S3 批量删除文件 | `{ filenames: string[] }` | `Promise<{ deleted: string[], failed: { filename: string, message: string }[] }>` |
 
 ### SES 服务
 
